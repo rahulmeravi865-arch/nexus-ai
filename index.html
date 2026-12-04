@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d1b;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#151d35;border-bottom:1px solid #293655}
+header h1{margin:0;color:#65c7ff}
+header p{color:#aab8d5}
+main{padding:18px;max-width:1100px;margin:auto}
+h2{color:#72caff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#151e35;padding:20px;border:1px solid #304365;border-radius:14px}
+.card h3{color:#70d4ff}
+.card p{color:#b8c5df;line-height:1.5}
+button{background:#1769d2;color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold}
+button:active{background:#398eff}
+.status{color:#7be5a2}
+footer{text-align:center;padding:25px;color:#8795b2}
+</style>
+</head>
+<body>
+<header>
+<h1>🚀 NEXUS AI</h1>
+<p>Multi-Agent Automation Control Center</p>
+<div class="status">● Dashboard Online</div>
+</header>
+<main>
+<h2>AI Control Center</h2>
+<div class="grid">
+<div class="card">
+<h3>🎬 YouTube Agent</h3>
+<p>Hindi videos, scripts, titles and descriptions.</p>
+<button onclick="show('YouTube Agent')">Open Agent</button>
+</div>
+<div class="card">
+<h3>📱 Instagram Agent</h3>
+<p>Reels ideas, captions and content planning.</p>
+<button onclick="show('Instagram Agent')">Open Agent</button>
+</div>
+<div class="card">
+<h3>🎥 Video Creation</h3>
+<p>Video production workflow and editing planning.</p>
+<button onclick="show('Video Creation')">Open Agent</button>
+</div>
+<div class="card">
+<h3>🎙️ Voiceover Agent</h3>
+<p>Hindi voiceover preparation.</p>
+<button onclick="show('Voiceover Agent')">Open Agent</button>
+</div>
+<div class="card">
+<h3>📤 Upload Agent</h3>
+<p>YouTube upload and publishing workflow.</p>
+<button onclick="show('Upload Agent')">Open Agent</button>
+</div>
+<div class="card">
+<h3>⚙️ Automation</h3>
+<p>Manage your automation workflow.</p>
+<button onclick="show('Automation')">Open Agent</button>
+</div>
+</div>
+<h2>System Activity</h2>
+<div class="card" id="activity">
+NEXUS AI Dashboard तैयार है। अपना Agent चुनें।
+</div>
+</main>
+<footer>NEXUS AI © 2026 | Multi-Agent System</footer>
+<script>
+function show(name){
+document.getElementById('activity').innerText=
+name+' चुना गया है। इस Agent का वास्तविक कनेक्शन अभी सेट करना बाकी है।';
+}
+</script>
+</body>
+</html>
