@@ -1,83 +1,114 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mera AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS AI</title>
 <style>
-body {
-  background: #101827;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 20px;
-}
-.box {
-  max-width: 500px;
-  margin: 40px auto;
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 18px;
-}
-input {
-  width: 90%;
-  padding: 14px;
-  border-radius: 10px;
-  border: none;
-  margin: 10px 0;
-}
-button {
-  padding: 13px 20px;
-  margin: 5px;
-  border: none;
-  border-radius: 10px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
-}
-#answer {
-  margin-top: 20px;
-  line-height: 1.6;
-}
+body{margin:0;background:#0b1020;color:#eef3ff;font-family:Arial,sans-serif;padding:16px}
+main{max-width:850px;margin:auto}
+.card{background:#141c31;border:1px solid #293653;border-radius:15px;padding:18px;margin:14px 0}
+h1{color:#9bb2ff}
+textarea,input{width:100%;box-sizing:border-box;background:#0b1325;color:white;border:1px solid #394866;border-radius:10px;padding:13px;font-size:16px}
+textarea{min-height:100px}
+button{background:#8ba5ff;color:#071022;border:0;border-radius:10px;padding:12px 18px;margin:8px 5px 8px 0;font-weight:bold}
+.muted{color:#aab7d0;line-height:1.5}
+.slot{background:#0d1528;padding:12px;border-radius:10px;margin:8px 0}
+#answer{white-space:pre-wrap}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>🤖 Mera AI</h1>
-<p>नमस्ते! मैं आपका AI Assistant हूँ।</p>
+<main>
+<section class="card">
+<h1>✨ NEXUS AI</h1>
+<p class="muted">हिंदी AI और वीडियो ऑटोमेशन डैशबोर्ड</p>
+<p class="muted">AI चलाने के लिए सुरक्षित Backend जोड़ना जरूरी है।</p>
+</section>
 
-<input id="question" placeholder="मुझसे कुछ पूछिए">
+<section class="card">
+<h2>AI से पूछें</h2>
+<textarea id="prompt" placeholder="अपना सवाल लिखें"></textarea>
+<button onclick="askAI()">भेजें</button>
+<button onclick="speakAnswer()">जवाब सुनें</button>
+<p id="status" class="muted">Backend अभी जुड़ा नहीं है।</p>
+<div id="answer">जवाब यहाँ आएगा।</div>
+</section>
 
-<br>
-<button onclick="askAI()">पूछें</button>
-<button onclick="speak()">🎤 बोलें</button>
-
-<div id="answer">आपका स्वागत है!</div>
+<section class="card">
+<h2>रोज़ का वीडियो शेड्यूल</h2>
+<div class="slot">
+<b>Instagram</b>
+<p>सुबह 6:00 बजे — 1 वीडियो</p>
+<p>शाम 6:30 बजे — 1 वीडियो</p>
 </div>
+<div class="slot">
+<b>YouTube</b>
+<p>सुबह 7:00 बजे — 1 वीडियो</p>
+<p>रात 8:00 बजे — 1 वीडियो</p>
+</div>
+<p class="muted">रोज़ 4 नई हिंदी एनिमेटेड कहानी वाली वीडियो। समय IST के अनुसार।</p>
+</section>
+
+<section class="card">
+<h2>NEXUS AI का निर्देश</h2>
+<p class="muted">
+रोज़ 4 नई हिंदी एनिमेटेड कहानी वाली वीडियो बनाओ।<br><br>
+Instagram पर सुबह 6:00 बजे और शाम 6:30 बजे 1-1 वीडियो प्रकाशित करो।<br><br>
+YouTube पर सुबह 7:00 बजे और रात 8:00 बजे 1-1 वीडियो प्रकाशित करो।<br><br>
+Metricool के जरिए केवल जुड़े हुए अकाउंट पर प्रकाशित करो।<br>
+हर वीडियो में नई कहानी, हिंदी वॉइसओवर, Title और Description होना चाहिए।<br>
+अपलोड सफल होने के बाद ही Published बताओ।
+</p>
+</section>
+
+<section class="card">
+<h2>Backend URL सेटिंग</h2>
+<input id="backend" placeholder="https://your-backend-url">
+<button onclick="saveBackend()">URL सेव करें</button>
+<p class="muted">OpenAI API Key यहाँ कभी न डालें।</p>
+</section>
+</main>
 
 <script>
-function askAI() {
-  let q = document.getElementById("question").value;
-  let a = document.getElementById("answer");
-
-  if (!q.trim()) {
-    a.innerText = "पहले अपना सवाल लिखिए।";
-    return;
-  }
-
-  a.innerText = "आपने पूछा: " + q +
-  "\n\nअभी AI का वास्तविक कनेक्शन जोड़ना बाकी है।";
-
-  let voice = new SpeechSynthesisUtterance(a.innerText);
-  voice.lang = "hi-IN";
-  speechSynthesis.speak(voice);
+function saveBackend(){
+ const url=document.getElementById('backend').value.trim();
+ if(!url.startsWith('https://')){
+  document.getElementById('status').textContent='सही HTTPS Backend URL डालें।';
+  return;
+ }
+ localStorage.setItem('nexus_backend',url.replace(/\/+$/,''));
+ document.getElementById('status').textContent='Backend URL सेव हुआ।';
 }
+async function askAI(){
+ const message=document.getElementById('prompt').value.trim();
+ const url=localStorage.getItem('nexus_backend');
+ if(!message){document.getElementById('status').textContent='पहले सवाल लिखें।';return;}
+ if(!url){document.getElementById('status').textContent='Backend अभी जुड़ा नहीं है।';return;}
+ document.getElementById('status').textContent='जवाब तैयार हो रहा है...';
+ try{
+  const r=await fetch(url+'/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message})
+  });
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error||'Server error');
+  document.getElementById('answer').textContent=data.reply||'जवाब नहीं मिला।';
+  document.getElementById('status').textContent='जवाब मिल गया।';
+ }catch(e){
+  document.getElementById('status').textContent='कनेक्शन समस्या: '+e.message;
+ }
+}
+function speakAnswer(){
+ const text=document.getElementById('answer').textContent;
+ if(!('speechSynthesis' in window))return;
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang='hi-IN';
+ speechSynthesis.cancel();
+ speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
 
-function speak() {
-  if (!('webkitSpeechRecognition' in window ||
-        'SpeechRecognition' in window)) {
-    alert("आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है।");
-    return;
-  }
-
-  let Recognition =
